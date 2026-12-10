@@ -301,7 +301,7 @@ bdi{unicode-bidi:isolate;direction:ltr}
  <section class="hs" id="hRes">
   <div class="ttl">🏆 العشرة الأوائل</div>
   <div class="top10" id="top10"></div>
-  <div class="resBtns"><button class="btn gold" id="revealBtn">🥁 اكشف التالي</button><button class="btn ghost" id="allBtn" style="font-size:28px">📋 نتائج كل الطلاب</button></div>
+  <div class="resBtns"><button class="btn gold" id="revealBtn">🥁 اكشف التالي</button><button class="btn ghost" id="allBtn" style="font-size:28px">📋 نتائج كل الطلاب</button><button class="btn ghost" id="reset2" style="font-size:22px">♻ جلسة جديدة</button></div>
  </section>
 
  <div class="netBadge" id="net"></div>
@@ -2836,6 +2836,7 @@ function host(){
  $("startBtn").onclick=()=>{ac();if(!STATE)return;const cd=document.createElement("div");cd.className="countdown";S.appendChild(cd);let n=3;
   const stepCd=()=>{if(n===0){cd.innerHTML="<b>🚀</b>";SND.reveal();B.setState({phase:"run",startAt:Date.now()}).catch(e=>toast("تعذّر الإرسال: "+e.message,5000));setTimeout(()=>cd.remove(),900);return}cd.innerHTML=`<b>${n}</b>`;SND.beep();n--;setTimeout(stepCd,1000)};stepCd()};
  $("resetBtn").onclick=()=>confirmBtn($("resetBtn"),"اضغط مرة ثانية للتأكيد",()=>{B.setState({sid:rid(6),phase:"lobby",startAt:0,t:Date.now()});LS.s("res_rev",0);toast("بدأت جلسة جديدة ✔")});
+ $("reset2").onclick=()=>confirmBtn($("reset2"),"اضغط مرة ثانية: تُمسح النتائج من الشاشة",()=>{B.setState({sid:rid(6),phase:"lobby",startAt:0,t:Date.now()});rev=0;LS.s("res_rev",0);toast("بدأت جلسة جديدة ✔");setTimeout(()=>show("hPhone"),500)});
  $("endBtn").onclick=()=>confirmBtn($("endBtn"),"اضغط مرة ثانية لإنهاء المسابقة",()=>{B.setState({phase:"end",endAt:Date.now()}).then(()=>{show("hRes")})});
  let peek=false;$("peekBtn").onclick=()=>{peek=!peek;$("liveTop").classList.toggle("hide",!peek);$("peekBtn").textContent=peek?"🙈 إخفاء الترتيب الحي":"👁 إظهار الترتيب الحي"};
  $("simBtn").onclick=()=>simulate();
