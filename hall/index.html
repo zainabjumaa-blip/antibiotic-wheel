@@ -244,6 +244,11 @@ html,body{background:#fff;color:var(--ink)}
 .microbes{opacity:.10}
 .hbar{background:linear-gradient(180deg,#0b2a4a,#123a63);box-shadow:0 4px 0 #d4a017;color:#fff}
 .hbar .ttl small{color:#ffd76b}
+/* controls hidden on the big screen; appear only when the mouse goes to the top */
+.tabs{opacity:0;pointer-events:none;transition:opacity .35s}
+#H.ctl .tabs{opacity:1;pointer-events:auto}
+.hbar .ttl{line-height:1.25}
+.hbar .ttl small{margin-top:4px}
 .tabs button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
 .tabs button.on{background:#d4a017;border-color:#d4a017;color:#0b2a4a}
 .btn{background:linear-gradient(180deg,#1d5a9a,#0b2a4a);color:#fff;box-shadow:0 6px 0 #061a30,0 10px 20px rgba(11,42,74,.25)}
@@ -2882,6 +2887,7 @@ function host(){
   document.querySelectorAll(".hs").forEach(s=>s.classList.toggle("on",s.id===real));tabsEl.forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="hRes")buildRes()}
  tabsEl.forEach(b=>b.onclick=()=>{ac();show(b.dataset.t)});
  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ac();show(b.dataset.go)});
+ (function(){let tm;const H=$("H");addEventListener("mousemove",e=>{if(e.clientY<innerHeight*0.13){H.classList.add("ctl");clearTimeout(tm);tm=setTimeout(()=>H.classList.remove("ctl"),2500)}});})();
  $("fsBtn").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
  $("muteBtn").onclick=()=>{MUTE=!MUTE;$("muteBtn").textContent=MUTE?"🔇":"🔊"};
  addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const k=e.key;
