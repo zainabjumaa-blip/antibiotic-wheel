@@ -1,5 +1,5 @@
 // network-first: always fresh when online, cached page as fallback
-const C="hall-v5";
+const C="hall-v6";
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
