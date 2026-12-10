@@ -463,6 +463,7 @@ html,body{color:var(--ink)}
 .hRules b{display:block;font-size:22px;color:var(--navy);font-weight:800}
 .names{height:140px}
 .hRules div{font-size:18px;padding:8px 10px}.hRules b{font-size:20px;white-space:nowrap}
+.hallReset{display:block;margin:40px auto 0;font-size:20px;padding:.45em 1em;opacity:.55}.hallReset:hover{opacity:1}
 </style></head>
 <body><div class="bgfx"></div>
 <canvas id="fx"></canvas>
@@ -502,6 +503,7 @@ html,body{color:var(--ink)}
    <p>الفرّة تختار المحور، ومن يرفع يده يجيب أمام القاعة. لكل طالب محاولتان ✌️</p>
    <button class="btn gold" id="hallSpin">لُفّ الفرّة</button>
    <div class="gifts" id="giftCount"></div>
+   <button class="btn ghost hallReset" id="hallReset">↺ إعادة أسئلة القاعة</button>
   </div>
   <div class="wheelBox" id="hallWheel"></div>
  </section>
@@ -3076,12 +3078,16 @@ function host(){
  function mkHall(){const left=catsLeft();hw=Wheel($("hallWheel"),CATS,{hub:"🎯",hubSize:90,theme:hallUsed().length+LS.g("hall_toff",0),radial:true});left.forEach((ok,c)=>{if(!ok)hw.markUsed(c)})}
  if(!LS.g("hall_toff",null))LS.s("hall_toff",1+Math.floor(Math.random()*7));mkHall();
  let wins=LS.g("hall_wins",0);
- function gc(){$("giftCount").textContent=wins?`🌟 إجابات صحيحة في القاعة: ${wins}`:""}gc();
+ function resetHall(){LS.s("hall_used",[]);wins=0;LS.s("hall_wins",0);gc();LS.s("hall_toff",1+Math.floor(Math.random()*7));mkHall();spinLbl();toast("رجعت كل أسئلة القاعة ✔")}
+ window.resetHall=()=>resetHall();
+ function spinLbl(){const left=HQ.length-new Set(hallUsed()).size;$("hallSpin").textContent=left>0?"لُفّ الفرّة":"↺ إعادة أسئلة القاعة";$("hallReset").title="بقي "+left+" سؤالًا"}
+ function gc(){$("giftCount").textContent=wins?`🌟 إجابات صحيحة في القاعة: ${wins}`:""}gc();spinLbl();
+ $("hallReset").onclick=()=>confirmBtn($("hallReset"),"اضغط مرة ثانية للتأكيد",resetHall);
  $("hallSpin").onclick=()=>{ac();if(hw.spinning)return;const u=new Set(hallUsed());let free=HQ.map((_,i)=>i).filter(i=>!u.has(i));
-  if(!free.length){toast("انتهت أسئلة القاعة كلها ✔");return}
+  if(!free.length){resetHall();return}
   const md=Math.min(...free.map(i=>HQ[i].d||1));free=free.filter(i=>(HQ[i].d||1)===md);
   const t=free[Math.floor(Math.random()*free.length)];$("hallSpin").disabled=true;
-  hw.spin(HQ[t].c,()=>{SND.reveal();setTimeout(()=>{$("hallSpin").disabled=false;LS.s("hall_used",[...hallUsed(),t]);hallQ(t)},600)})};
+  hw.spin(HQ[t].c,()=>{SND.reveal();setTimeout(()=>{$("hallSpin").disabled=false;LS.s("hall_used",[...hallUsed(),t]);spinLbl();hallQ(t)},600)})};
  window.__hallQ=i=>hallQ(i);
  function fitQov(d){const chk=()=>requestAnimationFrame(()=>{if(d.scrollHeight>d.clientHeight+2)d.classList.add("tight");if(d.scrollHeight>d.clientHeight+2)d.classList.add("tight2")});new MutationObserver(chk).observe(d,{childList:true,subtree:true});chk()}
 function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.className="qov"+(q.r?" hasRep":"");const nUsed=hallUsed().length;
@@ -3110,8 +3116,8 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
  function confirmBtn(btn,label,fn){if(btn.dataset.arm){delete btn.dataset.arm;btn.innerHTML=btn.dataset.orig;fn();return}btn.dataset.orig=btn.innerHTML;btn.dataset.arm=1;btn.textContent=label;setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.innerHTML=btn.dataset.orig}},3500)}
  $("startBtn").onclick=()=>{ac();if(!STATE)return;const cd=document.createElement("div");cd.className="countdown";S.appendChild(cd);let n=3;
   const stepCd=()=>{if(n===0){cd.innerHTML="<b>🚀</b>";SND.reveal();B.setState({phase:"run",startAt:Date.now()}).catch(e=>toast("تعذّر الإرسال: "+e.message,5000));setTimeout(()=>cd.remove(),900);return}cd.innerHTML=`<b>${n}</b>`;SND.beep();n--;setTimeout(stepCd,1000)};stepCd()};
- $("resetBtn").onclick=()=>confirmBtn($("resetBtn"),"اضغط مرة ثانية للتأكيد",()=>{B.setState({sid:rid(6),phase:"lobby",startAt:0,t:Date.now()});LS.s("res_rev",0);toast("بدأت جلسة جديدة ✔")});
- $("reset2").onclick=()=>confirmBtn($("reset2"),"اضغط مرة ثانية: تُمسح النتائج من الشاشة",()=>{B.setState({sid:rid(6),phase:"lobby",startAt:0,t:Date.now()});rev=0;LS.s("res_rev",0);toast("بدأت جلسة جديدة ✔");setTimeout(()=>show("hPhone"),500)});
+ $("resetBtn").onclick=()=>confirmBtn($("resetBtn"),"اضغط مرة ثانية للتأكيد",()=>{B.setState({sid:rid(6),phase:"lobby",startAt:0,t:Date.now()});LS.s("res_rev",0);resetHall();toast("بدأت جلسة جديدة ✔ ورجعت أسئلة القاعة")});
+ $("reset2").onclick=()=>confirmBtn($("reset2"),"اضغط مرة ثانية: تُمسح النتائج من الشاشة",()=>{B.setState({sid:rid(6),phase:"lobby",startAt:0,t:Date.now()});rev=0;LS.s("res_rev",0);resetHall();toast("بدأت جلسة جديدة ✔ ورجعت أسئلة القاعة");setTimeout(()=>show("hPhone"),500)});
  $("endBtn").onclick=()=>confirmBtn($("endBtn"),"اضغط مرة ثانية لإنهاء المسابقة",()=>{B.setState({phase:"end",endAt:Date.now()}).then(()=>{show("hRes")})});
  let peek=false;$("peekBtn").onclick=()=>{peek=!peek;$("liveTop").classList.toggle("hide",!peek);$("peekBtn").textContent=peek?"🙈 إخفاء الترتيب الحي":"👁 إظهار الترتيب الحي"};
  $("simBtn").onclick=()=>simulate();
