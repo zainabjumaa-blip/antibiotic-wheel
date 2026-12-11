@@ -506,6 +506,52 @@ body>.toast{left:20px!important;right:auto!important;transform:none!important;bo
 .hallLeft b{color:#00726E;font-size:34px}
 .hallLeft.done{display:inline-block;padding:18px 34px;border-radius:22px;background:#FFF8E6;border:2px solid #C5A059;color:#0B3B39;font-size:32px;font-weight:800;line-height:1.5}
 .hallLeft.done small{display:block;font-size:24px;font-weight:600;color:#8C6B2C}
+
+/* ===== ريموت التلفون ===== */
+#rcPair{position:absolute;inset:96px 0 0 0;z-index:70;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+#rcPair .card{width:1180px;background:#fff;border:3px solid #C5A059;border-radius:36px;padding:40px 54px;box-shadow:0 40px 80px -30px rgba(0,82,79,.45);color:#0B3B39}
+#rcPair h3{font-size:50px;font-weight:900;color:#00726E;margin-bottom:24px}
+#rcPair .row{display:flex;gap:44px;align-items:center}
+#rcPair .qr{width:330px;height:330px;flex:none;padding:14px;border:2px solid #e3e9f1;border-radius:22px}
+#rcPair .qr svg{width:100%;height:100%}
+#rcPair .txt p{font-size:28px;line-height:1.6;margin-bottom:10px}
+#rcPair .code{font-size:96px;font-weight:900;letter-spacing:12px;color:#00726E;direction:ltr;text-align:right;margin:4px 0 14px}
+#rcPair .url{direction:ltr;text-align:right;font-size:22px;font-weight:700;color:#00524F;margin:-4px 0 6px;word-break:break-all}
+#rcPair .warn{color:#9a5b00;font-size:24px!important}
+#rcPair .btns{display:flex;gap:20px;justify-content:flex-start;margin-top:26px}
+#rcPair .btn{font-size:28px;padding:.5em 1.4em}
+#R{min-height:100vh;background:#F6F8F8;color:#0B3B39;padding:0 16px 30px;font-family:Cairo,Tahoma,sans-serif;direction:rtl}
+#R button{font-family:inherit}
+.rHead{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#00726E;color:#fff;margin:0 -16px 12px;padding:14px 16px;border-bottom:3px solid #C5A059}
+.rHead b{font-size:19px;font-weight:900}.rHead small{display:block;font-size:13px;color:#F3E6C8}
+.rDot{font-size:13px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.15)}.rDot.ok{color:#b8ffe0}.rDot.bad{color:#ffc4c4}
+.rNow{font-size:15px;color:#5b6f86;margin:4px 2px 10px}.rNow b{color:#00726E}
+.rNext{width:100%;border:0;border-radius:24px;padding:22px 16px;background:linear-gradient(180deg,#0a8a85,#00726E);color:#fff;box-shadow:0 8px 0 #00524F;margin-bottom:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rNext span{font-size:38px;font-weight:900}.rNext small{font-size:16px;color:#E8F6F5;font-weight:700}
+.rNext:active{transform:translateY(5px);box-shadow:0 3px 0 #00524F}.rNext:disabled{opacity:.55}
+.rTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.rTabs button{border:1.5px solid #d3dce8;background:#fff;border-radius:14px;padding:11px 6px;font-size:16px;font-weight:800;color:#0B3B39}
+.rTabs button.on{background:#C5A059;border-color:#C5A059;color:#fff}
+.rCtx{display:flex;flex-direction:column;gap:10px}
+.rBtn{width:100%;border:1.5px solid #cfd9e5;background:#fff;border-radius:18px;padding:16px 10px;font-size:20px;font-weight:800;color:#0B3B39}
+.rBtn.gold{background:linear-gradient(180deg,#D4B272,#B08A45);border:0;color:#fff;font-size:22px;padding:18px 10px}
+.rBtn.red{background:#9f1d2b;border:0;color:#fff}
+.rBtn.armed{outline:4px solid #ffb400;animation:pop .4s}
+.rBtn:disabled,.rOpt:disabled{opacity:.4}
+.rRow{display:flex;gap:10px}.rRow .rBtn{flex:1}
+.rOpts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rOpt{border:2px solid #00726E;background:#fff;border-radius:16px;padding:16px 0;font-size:28px;font-weight:900;color:#00726E}
+.rOpt:active{background:#00726E;color:#fff}
+.rNote{font-size:15px;color:#5b6f86;text-align:center;line-height:1.6}.rNote b{color:#00726E;font-size:20px}
+.rCard{background:#fff;border:1px solid #e3e9f1;border-radius:20px;padding:20px;margin-top:10px;font-size:17px;line-height:1.7}
+.rCard input{width:100%;font-size:34px;text-align:center;letter-spacing:6px;border:2px solid #cfd9e5;border-radius:14px;padding:10px;margin:10px 0;direction:ltr;font-family:inherit}
+.rBig{width:100%;border:0;border-radius:16px;padding:14px;background:#00726E;color:#fff;font-size:22px;font-weight:900}
+.rErr{color:#b91c1c;margin-top:8px;font-size:15px}
+.rWait{text-align:center}.rWait small{display:block;font-size:14px;color:#5b6f86}
+.rFlash{min-height:26px;text-align:center;font-weight:800;font-size:16px;margin:14px 0 4px;opacity:0;transition:opacity .2s}
+.rFlash.ok,.rFlash.bad,.rFlash.warn{opacity:1}.rFlash.ok{color:#15803d}.rFlash.bad{color:#b91c1c}.rFlash.warn{color:#9a5b00}
+.rFoot{display:flex;justify-content:space-between;margin-top:18px}
+.rFoot button{border:0;background:none;color:#5b6f86;font-size:14px;text-decoration:underline}
 </style></head>
 <body><div class="bgfx"></div>
 <canvas id="fx"></canvas>
@@ -2956,6 +3002,7 @@ var qrcode = function() {
 const $=id=>document.getElementById(id);
 const QS=new URLSearchParams(location.search);
 const IS_HOST=QS.has("host")||location.hash.includes("host");
+const IS_REMOTE=QS.has("remote");
 const DEMO=QS.has("demo")||!CFG.firebase;
 const QTIME=60,NQ=PQ.length;
 const STU_URL=CFG.studentUrl||location.href.split(/[?#]/)[0];
@@ -3054,7 +3101,9 @@ const B=(()=>{
    async savePlayer(sid,pid,d){const k="demo_p_"+sid;const m=LS.g(k,{});m[pid]=Object.assign(m[pid]||{},d);LS.s(k,m);notify()},
    async savePlayers(sid,arr){const k="demo_p_"+sid;const m=LS.g(k,{});for(const [pid,d] of arr)m[pid]=Object.assign(m[pid]||{},d);LS.s(k,m);notify()},
    watchPlayers(sid,cb){let last="";const f=()=>{const raw=localStorage.getItem("demo_p_"+sid)||"{}";if(raw===last)return;last=raw;const m=JSON.parse(raw);cb(Object.entries(m).map(([id,v])=>Object.assign({id},v)))};L.add(f);f();return()=>L.delete(f)},
-   onConn(cb){cb("demo")}}}
+   onConn(cb){cb("demo")},
+   watchRemote(code,cb){const k="demo_r_"+code;let last="";const f=()=>{const raw=localStorage.getItem(k)||"null";if(raw===last)return;last=raw;cb(JSON.parse(raw))};L.add(f);f();return()=>L.delete(f)},
+   async sendRemote(code,o){const k="demo_r_"+code;LS.s(k,Object.assign(LS.g(k,{})||{},o));notify()}}}
  let F=null,db=null;const V="12.19.0";
  return{mode:"fb",async init(){
    const [app,fs]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
@@ -3065,7 +3114,9 @@ const B=(()=>{
   async savePlayer(sid,pid,d){await F.setDoc(F.doc(db,"sessions",sid,"players",pid),d,{merge:true})},
   async savePlayers(sid,arr){for(let i=0;i<arr.length;i+=400){const b=F.writeBatch(db);for(const [pid,d] of arr.slice(i,i+400))b.set(F.doc(db,"sessions",sid,"players",pid),d,{merge:true});await b.commit()}},
   watchPlayers(sid,cb){return F.onSnapshot(F.collection(db,"sessions",sid,"players"),s=>cb(s.docs.map(d=>Object.assign({id:d.id},d.data()))),e=>console.error(e))},
-  onConn(cb){addEventListener("online",()=>cb("ok"));addEventListener("offline",()=>cb("bad"));cb(navigator.onLine?"ok":"bad")}}
+  onConn(cb){addEventListener("online",()=>cb("ok"));addEventListener("offline",()=>cb("bad"));cb(navigator.onLine?"ok":"bad")},
+  watchRemote(code,cb){return F.onSnapshot(F.doc(db,"remote",code),s=>cb(s.exists()?s.data():null),e=>{console.error(e);cb(undefined)})},
+  async sendRemote(code,o){await F.setDoc(F.doc(db,"remote",code),o,{merge:true})}}
 })();
 
 
@@ -3113,7 +3164,7 @@ function host(){
 
  /* --- video --- */
  $("agVid").onclick=()=>$("vidFile").click();
- $("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const d=document.createElement("div");d.id="vid";d.innerHTML=`<button class="btn ghost x">✕ إغلاق (Esc)</button><video controls autoplay></video>`;S.appendChild(d);d.querySelector("video").src=URL.createObjectURL(f);d.querySelector(".x").onclick=closeVid;d.querySelector("video").onended=closeVid};
+ $("vidFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const d=document.createElement("div");d.id="vid";d.innerHTML=`<button class="btn ghost x">✕ إغلاق (Esc)</button><video controls autoplay></video>`;S.appendChild(d);window.__vidURL=URL.createObjectURL(f);d.querySelector("video").src=window.__vidURL;d.querySelector(".x").onclick=closeVid;d.querySelector("video").onended=closeVid};
  function closeVid(){const v=$("vid");if(v){v.querySelector("video").pause();v.remove()}}
 
  /* --- hall round: wheel of categories, two attempts --- */
@@ -3193,6 +3244,54 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
   if(s.sid!==watchedSid){watchedSid=s.sid;unsubP&&unsubP();PLAYERS=[];renderPlayers();unsubP=B.watchPlayers(s.sid,p=>{PLAYERS=annotate(p);renderPlayers()})}
   if(tab==="hPhone")show("hPhone");$("startBtn").disabled=s.phase!=="lobby";}
 
+
+ /* --- phone remote (ريموت التلفون) + clicker keys --- */
+ function playVid(){if($("vid"))return;if(!window.__vidURL){toast("اختاري ملف الفيديو من اللابتوب أول مرة",3500);return}const d=document.createElement("div");d.id="vid";d.innerHTML=`<button class="btn ghost x">✕ إغلاق (Esc)</button><video controls autoplay></video>`;S.appendChild(d);d.querySelector("video").src=window.__vidURL;d.querySelector(".x").onclick=closeVid;d.querySelector("video").onended=closeVid}
+ function nextAction(){
+  if($("champ")){$("champ").remove();return}
+  if($("spot")){$("spot").click();return}
+  if($("allRes")){return}
+  if($("hLock")){if($("hShow").classList.contains("hide"))$("hBack").click();else $("hShow").click();return}
+  if(tab==="hRes"){if(!$("revealBtn").disabled)$("revealBtn").click();return}
+  if(tab==="hHall"){if(!$("hallSpin").disabled)$("hallSpin").click();return}
+  if(tab==="hHome"){show("hHall");return}}
+ function prevAction(){if($("vid")){closeVid();return}if($("champ")){$("champ").remove();return}if($("spot")){$("spot").click();return}if($("hLock")){$("hBack").click();return}}
+ addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const k=e.key;
+  if(k==="PageDown"||k==="ArrowRight"||k==="ArrowDown"){e.preventDefault();ac();nextAction()}
+  else if(k==="PageUp"||k==="ArrowLeft"||k==="ArrowUp"){e.preventDefault();prevAction()}});
+ function hostStatus(){const q=!!$("hLock");return{tab,q,shown:q&&$("hShow").classList.contains("hide"),canLock:q&&!$("hLock").disabled&&!$("hLock").classList.contains("hide"),
+   spin:$("hallSpin").textContent,spinOff:$("hallSpin").disabled,left:($("hallLeft")||{}).textContent||"",reveal:$("revealBtn").textContent,revealOff:$("revealBtn").disabled,
+   phase:STATE&&STATE.phase||"",vid:!!$("vid"),hasVid:!!window.__vidURL,champ:!!$("champ"),players:PLAYERS.length}}
+ let RC=LS.g("rc_code",null);if(!RC){RC=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));LS.s("rc_code",RC)}
+ let rcLastN=null,rcAck=0,rcLastSt="",rcUnsub=null;
+ function rcExec(c,a){ac();
+  if(c==="tab"&&["hHome","hHall","hPhone","hRes"].includes(a)){["champ","allRes"].forEach(id=>$(id)&&$(id).remove());if($("hLock"))$("hBack").click();show(a)}
+  else if(c==="next")nextAction();
+  else if(c==="prev")prevAction();
+  else if(c==="spin"){if(tab!=="hHall")show("hHall");if(!$("hLock")&&!$("hallSpin").disabled)$("hallSpin").click()}
+  else if(c==="opt"){const b=document.querySelector(`.qov .opt[data-k="${+a}"]`);b&&b.click()}
+  else if(c==="lock"){$("hLock")&&$("hLock").click()}
+  else if(c==="showAns"){$("hShow")&&$("hShow").click()}
+  else if(c==="back"){$("hBack")&&$("hBack").click()}
+  else if(c==="reveal"){if($("champ")){$("champ").remove();return}if(tab!=="hRes")show("hRes");if(!$("revealBtn").disabled)$("revealBtn").click()}
+  else if(c==="start"){if(tab!=="hPhone")show("hPhone");if(!$("startBtn").disabled)$("startBtn").click()}
+  else if(c==="peek"){$("peekBtn").click()}
+  else if(c==="end"){if(STATE&&STATE.phase==="run")B.setState({phase:"end",endAt:Date.now()}).then(()=>show("hRes"))}
+  else if(c==="vid"){$("vid")?closeVid():playVid()}
+  else if(c==="vidpp"){const v=$("vid")&&$("vid").querySelector("video");if(v)v.paused?v.play():v.pause()}
+  else if(c==="mute"){$("muteBtn").click()}
+  else if(c==="close"){closeVid();["champ","allRes","spot"].forEach(id=>$(id)&&$(id).remove())}}
+ function rcPub(force){if(!RC||B.mode==="none")return;const st=hostStatus();st.ack=rcAck;const j=JSON.stringify(st);if(!force&&j===rcLastSt)return;rcLastSt=j;B.sendRemote(RC,{st,t:Date.now()}).catch(()=>{})}
+ function rcListen(){if(rcUnsub){try{rcUnsub()}catch(e){}}rcLastN=null;rcUnsub=B.watchRemote(RC,d=>{if(!d)return;const n=d.n||0;
+   if(rcLastN===null){rcLastN=n;rcAck=n;rcPub(true);return}
+   if(n>rcLastN){rcLastN=n;rcExec(d.cmd,d.arg);rcAck=n;setTimeout(()=>rcPub(true),350)}})}
+ setInterval(()=>rcPub(false),1200);
+ /* pairing panel (only from the hidden control bar) */
+ const rcBtn=document.createElement("button");rcBtn.className="tool";rcBtn.title="ريموت التلفون";rcBtn.textContent="📱";document.querySelector(".tabs").insertBefore(rcBtn,$("fsBtn"));
+ rcBtn.onclick=()=>{if($("rcPair")){$("rcPair").remove();return}const url=STU_URL+"?remote#"+RC;const d=document.createElement("div");d.id="rcPair";
+  d.innerHTML=`<div class="card"><h3>📱 ريموت التلفون</h3><div class="row"><div class="qr">${qrSvg(url)}</div><div class="txt"><p>امسحي الرمز بكاميرا تلفونك مرة وحدة، والتلفون يتذكره.</p><p>أو افتحي هذا الرابط بالتلفون واكتبي الرمز:</p><div class="url">${esc(STU_URL.replace(/^https?:\/\//,""))}?remote</div><div class="code">${RC.slice(0,3)} ${RC.slice(3)}</div><p class="warn">⚠ اربطيه قبل لا تشغّلين البروجكتر — هذا الرمز لا يشوفه الطلاب.</p></div></div><div class="btns"><button class="btn ghost" id="rcNew">🔄 رمز جديد</button><button class="btn gold" id="rcClose">تم</button></div></div>`;
+  S.appendChild(d);$("rcClose").onclick=()=>d.remove();$("rcNew").onclick=()=>confirmBtn($("rcNew"),"اضغطي مرة ثانية — التلفون القديم يحتاج ربط جديد",()=>{RC=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));LS.s("rc_code",RC);rcListen();d.remove();rcBtn.click()})};
+
  /* --- results --- */
  let rev=LS.g("res_rev",0),resSid=null;
  function topR(){const fz=LS.g("res_frozen",null);if(fz&&STATE&&fz.sid===STATE.sid)return fz.R;return rank(PLAYERS).slice(0,10)}
@@ -3230,7 +3329,7 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
 
  (function(){const m=$("microbes");const E=[];for(let i=0;i<0;i++){const e=document.createElement("i");e.textContent=E[i%E.length];e.style.left=Math.random()*100+"%";e.style.top=Math.random()*100+"%";e.style.fontSize=(40+Math.random()*70)+"px";e.style.animationDuration=(14+Math.random()*20)+"s";e.style.animationDelay=(-Math.random()*20)+"s";m.appendChild(e)}})();
  show("hHome");
- B.init().then(()=>{B.onConn(s=>setNet(DEMO?"demo":s));B.watchState(onState)}).catch(e=>{console.error(e);setNet("bad");toast("تعذّر الاتصال بقاعدة البيانات — الجولة الأولى تعمل بدون إنترنت",6000)});
+ B.init().then(()=>{B.onConn(s=>setNet(DEMO?"demo":s));B.watchState(onState);try{rcListen()}catch(e){console.error(e)}}).catch(e=>{console.error(e);setNet("bad");toast("تعذّر الاتصال بقاعدة البيانات — الجولة الأولى تعمل بدون إنترنت",6000)});
 }
 function repHtml(r){if(!r)return"";return `<table class="rep"><caption>🧫 ${rich(r[0])}</caption>${r[1].map(([d,v])=>`<tr><td>${esc(d)}</td><td class="${v}">${v}</td></tr>`).join("")}</table>`}
 const CUP=`<svg viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b7791f"/><stop offset=".45" stop-color="#ffe08a"/><stop offset=".6" stop-color="#ffd257"/><stop offset="1" stop-color="#a86b12"/></linearGradient></defs><path d="M52 30h96v30c0 36-20 62-48 66-28-4-48-30-48-66z" fill="url(#gg)" stroke="#7a4b07" stroke-width="3"/><path d="M52 42H28c0 30 14 44 30 46M148 42h24c0 30-14 44-30 46" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round"/><rect x="90" y="124" width="20" height="26" fill="url(#gg)"/><path d="M66 150h68l8 22H58z" fill="url(#gg)" stroke="#7a4b07" stroke-width="3"/><rect x="50" y="172" width="100" height="14" rx="4" fill="#7a4b07"/><text x="100" y="88" text-anchor="middle" font-size="44" font-weight="900" fill="#7a4b07" font-family="Cairo">1</text><path d="M70 40c-2 20 2 40 14 56" stroke="#fff8" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
@@ -3301,6 +3400,56 @@ function student(){
  addEventListener("online",()=>{if(ST&&ST.synced!==ST.ans.length)sync()});
 }
 
-IS_HOST?host():student();
+/* ================================================================ REMOTE (phone) */
+function remote(){
+ document.title="ريموت · مسابقة الفرّة";
+ ["H","S"].forEach(id=>$(id)&&$(id).classList.add("hide"));
+ const R=document.createElement("div");R.id="R";document.body.appendChild(R);
+ let code=(location.hash.replace(/[^0-9]/g,"")||LS.g("rc_pair","")||"").slice(0,6);
+ if(location.hash){history.replaceState(null,"",location.pathname+location.search)}
+ let ST=null,unsub=null,pend=null,pendT=0,armed=null,armT=0,online=navigator.onLine;
+ const TABN={hHome:"① الافتتاح",hHall:"② سؤال القاعة",hPhone:"③ الهواتف",hRes:"④ التتويج"};
+ function pair(){R.innerHTML=`<div class="rHead"><b>📱 ريموت شاشة القاعة</b><small>المضاد الحيوي سلاح لا تُضعِفه</small></div>
+   <div class="rCard"><p>اكتبي رمز الربط (٦ أرقام) — يطلع على اللابتوب من زر 📱 بالشريط العلوي.</p><input id="rIn" inputmode="numeric" maxlength="7" placeholder="123 456" value="${esc(code)}"><button class="rBig" id="rGo">ربط</button><div class="rErr" id="rErr"></div></div>`;
+  $("rGo").onclick=()=>{const c=$("rIn").value.replace(/[^0-9]/g,"");if(c.length!==6){$("rErr").textContent="الرمز لازم يكون ٦ أرقام";return}code=c;LS.s("rc_pair",c);start()}}
+ function send(cmd,arg){if(!code)return;navigator.vibrate&&navigator.vibrate(25);const n=Date.now();pend=n;pendT=n;draw();
+  B.sendRemote(code,{cmd,arg:arg==null?"":String(arg),n,t:n}).catch(e=>{pend=null;flash("تعذّر الإرسال — تأكدي من النت","bad")});
+  setTimeout(()=>{if(pend===n){pend=null;flash("الشاشة ما ردّت — تأكدي إن شاشة القاعة مفتوحة ومتصلة","bad")}},6000)}
+ function twice(key,label,fn){if(armed===key&&Date.now()-armT<4000){armed=null;fn();return}armed=key;armT=Date.now();flash(label,"warn");draw();setTimeout(()=>{if(armed===key){armed=null;draw()}},4000)}
+ let flashT;function flash(t,cls){const f=$("rFlash");if(!f)return;f.textContent=t;f.className="rFlash "+(cls||"");clearTimeout(flashT);flashT=setTimeout(()=>{f.className="rFlash"},2600)}
+ function nextLabel(s){if(!s)return"";if(s.champ)return"إغلاق شاشة البطل";if(s.q)return s.shown?"↩ الرجوع للفرّة":"إظهار الإجابة";
+  if(s.tab==="hRes")return s.revealOff?"—":s.reveal;if(s.tab==="hHall")return s.spin;if(s.tab==="hHome")return"الانتقال لسؤال القاعة";return"—"}
+ function draw(){if(!code){pair();return}const s=ST;const dis=!s||pend?"disabled":"";
+  let ctx="";
+  if(!s){ctx=`<div class="rCard rWait">⏳ ننتظر شاشة القاعة…<small>افتحي التطبيق على اللابتوب (شاشة القاعة) وتأكدي إنه متصل بالنت.</small></div>`}
+  else if(s.tab==="hHome"){ctx=s.vid?`<div class="rRow"><button class="rBtn" data-c="vidpp">⏯ إيقاف / تشغيل</button><button class="rBtn" data-c="vid">✕ إغلاق الفيديو</button></div>`
+     :s.hasVid?`<button class="rBtn gold" data-c="vid">▶ تشغيل الفيديو التعريفي</button>`:`<div class="rNote">لتشغيل الفيديو من التلفون: اختاري ملف الفيديو من اللابتوب مرة وحدة (المرحلة 01)، وبعدها يشتغل من هنا.</div>`}
+  else if(s.tab==="hHall"){ctx=s.q?`<div class="rOpts">${LET.map((l,k)=>`<button class="rOpt" data-c="opt" data-a="${k}">${l}</button>`).join("")}</div>
+     <button class="rBtn gold" data-c="lock" ${s.canLock?"":"disabled"}>✔ ثبّت الإجابة</button>
+     <div class="rRow"><button class="rBtn" data-c="showAns" ${s.shown?"disabled":""}>إظهار الإجابة</button><button class="rBtn" data-c="back">↩ الفرّة</button></div>`
+     :`<button class="rBtn gold" data-c="spin" ${s.spinOff?"disabled":""}>🎯 ${esc(s.spin)}</button><div class="rNote">${esc(s.left)}</div>`}
+  else if(s.tab==="hPhone"){ctx=`<div class="rNote">الطلاب الداخلين: <b>${s.players}</b></div>`+(s.phase==="lobby"?`<button class="rBtn gold ${armed==="start"?"armed":""}" data-c="start">${armed==="start"?"اضغطي مرة ثانية للبدء":"🚀 ابدأ المسابقة"}</button>`
+     :s.phase==="run"?`<button class="rBtn" data-c="peek">👁 الترتيب الحي (إظهار / إخفاء)</button><button class="rBtn red ${armed==="end"?"armed":""}" data-c="end">${armed==="end"?"اضغطي مرة ثانية للإنهاء":"🏁 إنهاء وإعلان النتائج"}</button>`
+     :`<div class="rNote">انتهت المسابقة — روحي للتتويج ④</div>`)}
+  else if(s.tab==="hRes"){ctx=s.champ?`<button class="rBtn" data-c="close">إغلاق شاشة البطل</button>`:`<button class="rBtn gold" data-c="reveal" ${s.revealOff?"disabled":""}>${esc(s.reveal)}</button>`}
+  R.innerHTML=`<div class="rHead"><b>📱 ريموت شاشة القاعة</b><span class="rDot ${s&&online?"ok":"bad"}">${s&&online?"● متصل":"● غير متصل"}</span></div>
+   <div class="rNow">${s?("الشاشة الآن: <b>"+(TABN[s.tab]||"")+"</b>"):""}</div>
+   <button class="rNext" data-c="next" ${dis}><span>التالي</span><small>${esc(nextLabel(s))}</small></button>
+   <div class="rTabs">${Object.entries(TABN).map(([k,v])=>`<button data-c="tab" data-a="${k}" class="${s&&s.tab===k?"on":""}" ${dis}>${v}</button>`).join("")}</div>
+   <div class="rCtx">${ctx}</div>
+   <div class="rFlash" id="rFlash"></div>
+   <div class="rFoot"><button data-c="mute">🔈 الصوت</button><button id="rUnpair">فك الربط</button></div>`;
+  R.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c,a=b.dataset.a;
+   if(c==="start")return twice("start","اضغطي مرة ثانية حتى تبدأ المسابقة",()=>send("start"));
+   if(c==="end")return twice("end","اضغطي مرة ثانية حتى تنتهي المسابقة",()=>send("end"));
+   send(c,a)});
+  $("rUnpair").onclick=()=>{LS.s("rc_pair","");code="";if(unsub){try{unsub()}catch(e){}}draw()}}
+ function start(){draw();if(unsub){try{unsub()}catch(e){}}
+  unsub=B.watchRemote(code,d=>{if(d===undefined){online=false;draw();return}online=true;if(d&&d.st){ST=d.st;if(pend&&ST.ack>=pend){pend=null;flash("تم ✓","ok")}}draw()})}
+ addEventListener("online",()=>{online=true;draw()});addEventListener("offline",()=>{online=false;draw()});
+ B.init().then(()=>{if(code)start();else pair()}).catch(e=>{R.innerHTML=`<div class="rCard rWait">تعذّر الاتصال بالإنترنت<small><a href="">أعيدي تحميل الصفحة</a></small></div>`});
+}
+
+IS_HOST?host():IS_REMOTE?remote():student();
 </script>
 </body></html>
