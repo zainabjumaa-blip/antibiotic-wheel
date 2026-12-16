@@ -612,22 +612,33 @@ body>.toast{left:20px!important;right:auto!important;transform:none!important;bo
 
 #hCase{display:none}#hCase.on{display:block;overflow:auto;padding:26px 46px}
 .caseWrap{max-width:1560px;margin:0 auto}
-.caseCard{background:#06182a;color:#eef5ff;border:2px solid rgba(255,210,87,.35);border-radius:22px;padding:26px 32px}
+.caseCard{background:#fff;color:#16202c;border:2px solid #e3e8ef;border-radius:22px;padding:26px 32px;box-shadow:0 10px 30px rgba(16,32,52,.08)}
 .caseHd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.caseHd .num{background:#c9a227;color:#06182a;border-radius:12px;padding:3px 16px;font-weight:800;font-size:26px}
-.caseHd .chip{border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:3px 14px;font-size:22px;color:#cfe0f5}
-.caseQ{font-size:40px;font-weight:800;line-height:1.5;margin:8px 0 18px;color:#fff}
+.caseHd .num{background:#0f6b4f;color:#fff;border-radius:12px;padding:3px 16px;font-weight:800;font-size:26px}
+.caseHd .chip{border:1px solid #d9e1ea;border-radius:22px;padding:3px 14px;font-size:22px;color:#5b6f86;background:#f6f8fb}
+.caseQ{font-size:40px;font-weight:800;line-height:1.5;margin:8px 0 18px;color:#0d1b2a}
 .caseOpts{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.caseOpts li{border:2px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 20px;font-size:30px;background:rgba(255,255,255,.05);color:#eef5ff}
-.caseOpts li.ok{border-color:#34d399;background:#11603e;font-weight:800;color:#fff}
-.caseOpts li b{color:#ffd257;margin-inline-end:10px}
+.caseOpts li{border:2px solid #e3e8ef;border-radius:16px;padding:14px 20px;font-size:30px;background:#fbfcfe;color:#16202c}
+.caseOpts li.ok{border-color:#1f8a4c;background:#f0faf4;font-weight:800;color:#0d3d24}
+.caseOpts li b{color:#c9a227;margin-inline-end:10px}
 .caseBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-.caseCard .pollBox{background:rgba(255,210,87,.1);border-color:rgba(255,210,87,.5)}
-.caseCard .pollHd{color:#ffd257}
-.caseCard .pollRow .pbar{background:rgba(255,255,255,.14)}
-.caseCard .pct{color:#eef5ff}
-.caseCard .expl{font-size:28px;line-height:1.7;background:rgba(255,210,87,.12);border-inline-start:5px solid #ffd257;padding:14px 20px;border-radius:0 14px 14px 0;margin-top:14px;color:#fff}
-.caseCard .expl small{display:block;margin-top:8px;color:#cfe0f5;font-size:20px}
+.caseCard .expl{font-size:28px;line-height:1.7;background:#fffbec;border-inline-start:5px solid #c9a227;padding:14px 20px;border-radius:0 14px 14px 0;margin-top:14px;color:#16202c}
+.caseCard .expl small{display:block;margin-top:8px;color:#5b6f86;font-size:20px}
+
+#sPoll .pbox{max-height:88vh;overflow:auto;text-align:start}
+#sPoll .pq{font-size:19px;font-weight:700;color:#1d2430;line-height:1.6;margin:0 0 14px}
+#sPoll .pbtns.full{grid-template-columns:1fr}
+#sPoll .pbtns.full button{font-size:18px;font-weight:600;text-align:start;padding:14px 16px;line-height:1.5}
+#sPoll .pbtns.full button b{color:#c9a227;margin-inline-end:8px}
+
+.caseTop{display:flex;gap:26px;align-items:flex-start;max-width:1700px;margin:0 auto}
+.caseTop .caseWrap{flex:1;min-width:0}
+.csQr{flex:0 0 300px;text-align:center;background:#fff;border:2px solid #e3e8ef;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(16,32,52,.08)}
+.csQr .qr{width:268px;height:268px;margin:0 auto;background:#fff}
+.csQr .qr svg{width:100%;height:100%}
+.csQr .url{direction:ltr;font-weight:800;color:#b07d00;font-size:18px;margin-top:10px;word-break:break-all}
+.csQr .hint{font-size:17px;color:#5b6f86;margin-top:8px;line-height:1.5}
+@media(max-width:1200px){.caseTop{flex-direction:column}.csQr{flex:auto;width:100%}}
 </style></head>
 <body><div class="bgfx"></div>
 <canvas id="fx"></canvas>
@@ -672,7 +683,7 @@ body>.toast{left:20px!important;right:auto!important;transform:none!important;bo
  </section>
 
  <section class="hs" id="hCase">
-  <div class="caseWrap" id="caseWrap"></div>
+  <div class="caseTop"><div class="caseWrap" id="caseWrap"></div><aside class="csQr"><div class="qr" id="qrCase"></div><div class="url" id="urlCase"></div><div class="hint">امسح الرمز وسجّل اسمك — ثم اترك الصفحة مفتوحة للتصويت</div></aside></div>
  </section>
 
  <section class="hs" id="hHall">
@@ -3117,7 +3128,9 @@ const SND={
  reveal(){[523,659,784].forEach((f,i)=>tone(f,.3,"triangle",.2,i*.07))},
  drum(n){for(let i=0;i<(n||14);i++)tone(110+Math.random()*30,.08,"triangle",.25,i*.06)},
  fanfare(){const s=[[523,0],[659,.15],[784,.3],[1047,.45],[784,.75],[1047,.9]];s.forEach(([f,w])=>{tone(f,.5,"triangle",.25,w);tone(f/2,.5,"sine",.15,w)});setTimeout(()=>{[1047,1319,1568].forEach((f,i)=>tone(f,1.2,"triangle",.18,i*.02))},1100)},
- gift(){[784,988,1175,1568].forEach((f,i)=>tone(f,.3,"square",.12,i*.08))}
+ gift(){[784,988,1175,1568].forEach((f,i)=>tone(f,.3,"square",.12,i*.08))},
+ clock(){tone(1150,.09,"square",.3);tone(760,.07,"square",.2,.05)},
+ timeup(){tone(1047,.9,"sine",.3);tone(1568,.9,"sine",.14,.02);tone(2093,.7,"sine",.07,.04);tone(1047,.6,"sine",.12,.45)}
 };
 
 /* ===== CONFETTI ===== */
@@ -3249,7 +3262,7 @@ function host(){
   else if(k===" "||k==="Enter"){if(tab==="hRes"&&$("champ")==null&&!$("allRes")){e.preventDefault();$("revealBtn").click()}}
   else if(k==="Escape"){closeVid();["champ","allRes"].forEach(id=>$(id)&&$(id).remove())}});
  const net=$("net");
- const BUILD="2026-12-16 · 3";
+ const BUILD="2026-12-16 · 4";
  function setNet(s){net.className="netBadge "+s;net.textContent=(s==="demo"?"وضع تجريبي (على هذا الجهاز فقط)":s==="ok"?"● متصل":s==="bad"?"● غير متصل بالإنترنت":"… جارٍ الاتصال")+" · نسخة "+BUILD}
  setNet("wait");
 
@@ -3259,16 +3272,17 @@ function host(){
  function closeVid(){const v=$("vid");if(v){v.querySelector("video").pause();v.remove()}}
 
  /* --- فقرة الحالات والتصويت --- */
- let csIdx=0,csPid=null,csOpen=false,csShown=false;
+ let csIdx=0,csPid=null,csOpen=false,csShown=false,csEnd=0,csTick=null;
+ const POLLSEC=30;
  function csDraw(){const W=$("caseWrap");if(!W)return;const qi=CASES[csIdx];
   if(qi==null){W.innerHTML=`<div class="caseCard"><h2>✔ انتهت فقرة الحالات</h2><p>ننتقل إلى فقرة الفرّة.</p><button class="btn ghost" id="csAgain">↺ من البداية</button></div>`;
    $("csAgain").onclick=()=>{csIdx=0;csPid=null;csOpen=false;csShown=false;csDraw()};return}
-  const q=HQ[qi];const vs=(window.__ALLP||[]).filter(p=>p.pq===csPid);const c=[0,0,0,0];vs.forEach(p=>{if(typeof p.pv==="number"&&p.pv<4)c[p.pv]++});const tot=vs.length;
+  const q=HQ[qi];const left=csOpen?Math.max(0,Math.ceil((csEnd-Date.now())/1000)):0;const vs=(window.__ALLP||[]).filter(p=>p.pq===csPid);const c=[0,0,0,0];vs.forEach(p=>{if(typeof p.pv==="number"&&p.pv<4)c[p.pv]++});const tot=vs.length;
   W.innerHTML=`<div class="caseCard">
     <div class="caseHd"><span class="num">حالة ${csIdx+1} من ${CASES.length}</span><span class="chip">${esc(CATS[q.c])}</span><span class="chip">${esc(q.s)}</span></div>
     <p class="caseQ">${rich(q.q)}</p>${repHtml(q.r)}
     <ol class="caseOpts">${q.o.map((o,k)=>`<li class="${csShown&&k===q.a?"ok":""}"><b>${LET[k]}</b> ${rich(o)}</li>`).join("")}</ol>
-    ${csPid?`<div class="pollBox"><div class="pollHd">📊 أصوات القاعة — ${tot} صوت${csOpen?"":" · انتهى"}</div>`+
+    ${csPid?`<div class="pollBox"><div class="pollHd">📊 أصوات القاعة — ${tot} صوت${csOpen?` · ⏱ ${left} ثانية`:" · انتهى"}</div>`+
       q.o.map((o,k)=>{const pc=tot?Math.round(c[k]*100/tot):0;return `<div class="pollRow"><span class="pl">${LET[k]}</span><div class="pbar"><i style="width:${pc}%"></i></div><span class="pct">${pc}%</span></div>`}).join("")+`</div>`:""}
     ${csShown?`<div class="expl">${rich(q.x)}<small>المصدر: ${rich(q.src||"")}</small></div>`:""}
     <div class="caseBtns">
@@ -3277,10 +3291,16 @@ function host(){
       <button class="btn ghost" id="csNext">الحالة التالية ↩</button>
     </div></div>`;
   $("csPoll").disabled=!!(csPid&&!csOpen);
-  $("csPoll").onclick=async()=>{if(!csPid){csPid="c"+Date.now();csOpen=true;try{await B.setState({poll:{id:csPid,open:true,n:q.o.length,t:Date.now()}})}catch(e){}}
-    else if(csOpen){csOpen=false;try{await B.setState({poll:{id:csPid,open:false,t:Date.now()}})}catch(e){}}csDraw()};
-  $("csShow").onclick=()=>{csShown=true;if(csOpen){csOpen=false;try{B.setState({poll:{id:csPid,open:false,t:Date.now()}})}catch(e){}}SND.reveal();csDraw()};
-  $("csNext").onclick=()=>{if(csOpen){try{B.setState({poll:{id:csPid,open:false,t:Date.now()}})}catch(e){}}csIdx++;csPid=null;csOpen=false;csShown=false;csDraw()};
+  $("csPoll").onclick=async()=>{if(!csPid){csPid="c"+Date.now();csOpen=true;csEnd=Date.now()+POLLSEC*1000;
+      try{await B.setState({poll:{id:csPid,open:true,n:q.o.length,q:q.q,o:q.o,sec:POLLSEC,t:Date.now()}})}catch(e){}
+      clearInterval(csTick);let lastS=-1;csTick=setInterval(()=>{if(!csOpen){clearInterval(csTick);return}
+        const lf=Math.max(0,Math.ceil((csEnd-Date.now())/1000));
+        if(lf!==lastS){lastS=lf;if(lf<=10&&lf>0)SND.clock()}
+        if(Date.now()>=csEnd){csOpen=false;clearInterval(csTick);try{B.setState({poll:{id:csPid,open:false,t:Date.now()}})}catch(e){}SND.timeup()}
+        if(tab==="hCase")csDraw()},250)}
+    else if(csOpen){csOpen=false;clearInterval(csTick);try{await B.setState({poll:{id:csPid,open:false,t:Date.now()}})}catch(e){}}csDraw()};
+  $("csShow").onclick=()=>{csShown=true;clearInterval(csTick);if(csOpen){csOpen=false;try{B.setState({poll:{id:csPid,open:false,t:Date.now()}})}catch(e){}}SND.reveal();csDraw()};
+  $("csNext").onclick=()=>{clearInterval(csTick);if(csOpen){try{B.setState({poll:{id:csPid,open:false,t:Date.now()}})}catch(e){}}csIdx++;csPid=null;csOpen=false;csShown=false;csDraw()};
  }
  window.__csDraw=()=>{if(tab==="hCase")csDraw()};
 
@@ -3308,14 +3328,17 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
    <div class="qt">${rich(q.q)}</div>${repHtml(q.r)}<div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="L">${LET[k]}</span><span>${rich(o)}</span></button>`).join("")}</div>
    ${q.h?`<div class="hint" id="hHint">💡 ${rich(q.h)}</div>`:""}<div class="ex"></div><div class="pollBox hide" id="hPollBox"></div><div class="bot"><button class="btn gold" id="hLock" disabled>✔ ثبّت الإجابة</button>${q.h?`<button class="btn ghost" id="hHintBtn" style="font-size:24px">💡 تلميح</button>`:""}<button class="btn ghost" id="hShow" style="font-size:24px">إظهار الإجابة</button>${(q.d||1)>=2?`<button class="btn ghost" id="hPoll" style="font-size:24px">📊 تصويت الجمهور</button>`:""}<button class="btn ghost" id="hBack" style="margin-inline-start:auto">↩ الفرّة</button></div>`;
   $("hHall").appendChild(d);fitQov(d);
-  (function(){const pb=d.querySelector("#hPoll");if(!pb)return;const box=d.querySelector("#hPollBox");let pid=null,closed=false;
+  (function(){const pb=d.querySelector("#hPoll");if(!pb)return;const box=d.querySelector("#hPollBox");let pid=null,closed=false,pEnd=0,pTick=null;const PSEC=30;
    function draw(){if(!pid)return;const vs=(window.__ALLP||PLAYERS).filter(p=>p.pq===pid);const c=[0,0,0,0];vs.forEach(p=>{if(typeof p.pv==="number"&&p.pv<4)c[p.pv]++});const tot=vs.length;
     box.classList.remove("hide");
-    box.innerHTML=`<div class="pollHd">📊 تصويت الجمهور — ${tot} صوت${closed?" · انتهى":""}</div>`+q.o.map((o,k)=>{const pc=tot?Math.round(c[k]*100/tot):0;return `<div class="pollRow"><span class="pl">${LET[k]}</span><div class="pbar"><i style="width:${pc}%"></i></div><span class="pct">${pc}%</span></div>`}).join("")}
+    const lf=closed?0:Math.max(0,Math.ceil((pEnd-Date.now())/1000));box.innerHTML=`<div class="pollHd">📊 تصويت الجمهور — ${tot} صوت${closed?" · انتهى":` · ⏱ ${lf} ثانية`}</div>`+q.o.map((o,k)=>{const pc=tot?Math.round(c[k]*100/tot):0;return `<div class="pollRow"><span class="pl">${LET[k]}</span><div class="pbar"><i style="width:${pc}%"></i></div><span class="pct">${pc}%</span></div>`}).join("")}
    window.__pollDraw=draw;
-   pb.onclick=async()=>{if(!pid){pid="v"+Date.now();closed=false;try{await B.setState({poll:{id:pid,open:true,n:q.o.length,t:Date.now()}})}catch(e){}pb.textContent="⏹ إنهاء التصويت";draw();}
-    else if(!closed){closed=true;try{await B.setState({poll:{id:pid,open:false,t:Date.now()}})}catch(e){}pb.textContent="📊 انتهى التصويت";pb.disabled=true;draw();}};
-   const bk=d.querySelector("#hBack");const ob=bk.onclick;bk.addEventListener("click",()=>{window.__pollDraw=null;if(pid&&!closed){try{B.setState({poll:{id:pid,open:false,t:Date.now()}})}catch(e){}}});
+   pb.onclick=async()=>{if(!pid){pid="v"+Date.now();closed=false;pEnd=Date.now()+PSEC*1000;try{await B.setState({poll:{id:pid,open:true,n:q.o.length,q:q.q,o:q.o,sec:PSEC,t:Date.now()}})}catch(e){}pb.textContent="⏹ إنهاء التصويت";draw();clearInterval(pTick);let lastP=-1;pTick=setInterval(()=>{if(closed){clearInterval(pTick);return}
+   const lf2=Math.max(0,Math.ceil((pEnd-Date.now())/1000));
+   if(lf2!==lastP){lastP=lf2;if(lf2<=10&&lf2>0)SND.clock()}
+   if(Date.now()>=pEnd){closed=true;clearInterval(pTick);try{B.setState({poll:{id:pid,open:false,t:Date.now()}})}catch(e){}pb.textContent="📊 انتهى التصويت";pb.disabled=true;SND.timeup()}draw()},250)}
+    else if(!closed){closed=true;clearInterval(pTick);try{await B.setState({poll:{id:pid,open:false,t:Date.now()}})}catch(e){}pb.textContent="📊 انتهى التصويت";pb.disabled=true;draw();}};
+   const bk=d.querySelector("#hBack");const ob=bk.onclick;bk.addEventListener("click",()=>{clearInterval(pTick);window.__pollDraw=null;if(pid&&!closed){try{B.setState({poll:{id:pid,open:false,t:Date.now()}})}catch(e){}}});
   })();const ring=Ring(d.querySelector("#hRing"),140,14,54);let left=QTIME,shown=false,sel=null,tries=0;ring.set(left,QTIME);
   const t0=Date.now();const iv=setInterval(()=>{const l=QTIME-(Date.now()-t0)/1000;if(Math.ceil(l)!==Math.ceil(left)&&l<=10&&l>0)SND.beep();left=l;ring.set(l,QTIME);if(l<=0){clearInterval(iv);timeUp()}},200);
   function timeUp(){if(shown)return;const x=document.createElement("div");x.className="gift xo";x.innerHTML=`<div class="g">✘</div><div class="t">انتهى الوقت</div>`;S.appendChild(x);SND.bad();setTimeout(()=>x.remove(),1800);reveal(-1);$("hAtt").textContent="⏰ انتهى الوقت · إجابة خاطئة";$("hAtt").classList.add("warn")}
@@ -3334,7 +3357,7 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
 
  /* --- phone quiz --- */
  const url=STU_URL;$("urlTxt").textContent=url.replace(/^https?:\/\//,"");
- try{$("qrBig").innerHTML=qrSvg(url);$("qrMini").innerHTML=qrSvg(url)}catch(e){$("qrBig").textContent=url}
+ try{$("qrBig").innerHTML=qrSvg(url);$("qrMini").innerHTML=qrSvg(url);if($("qrCase")){$("qrCase").innerHTML=qrSvg(url);$("urlCase").textContent=url.replace(/^https?:\/\//,"")}}catch(e){$("qrBig").textContent=url}
  if(QS.has("sim"))$("simBtn").classList.remove("hide");
  function confirmBtn(btn,label,fn){if(btn.dataset.arm){delete btn.dataset.arm;btn.innerHTML=btn.dataset.orig;fn();return}btn.dataset.orig=btn.innerHTML;btn.dataset.arm=1;btn.textContent=label;setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.innerHTML=btn.dataset.orig}},3500)}
  $("startBtn").onclick=()=>{ac();if(!STATE)return;const cd=document.createElement("div");cd.className="countdown";S.appendChild(cd);let n=3;
@@ -3493,8 +3516,14 @@ function student(){
   if(ex)return;
   const L=["أ","ب","ج","د"].slice(0,p.n||4);
   const d=document.createElement("div");d.id="sPoll";
-  d.innerHTML=`<div class="pbox"><h3>📊 تصويت الجمهور</h3><p>اختر الإجابة التي تراها صحيحة — تظهر النتيجة على شاشة القاعة</p><div class="pbtns">${L.map((t,k)=>`<button data-k="${k}">${t}</button>`).join("")}</div></div>`;
+  const opts=(p.o&&p.o.length)?p.o:L;
+  d.innerHTML=`<div class="pbox"><h3>📊 تصويت الجمهور</h3>${p.q?`<p class="pq">${rich(p.q)}</p>`:`<p>اختر الإجابة التي تراها صحيحة — تظهر النتيجة على شاشة القاعة</p>`}<div class="pbtns ${p.o?"full":""}">${opts.map((t,k)=>`<button data-k="${k}"><b>${L[k]}</b> ${rich(String(t))}</button>`).join("")}</div></div>`;
   document.body.appendChild(d);
+  if(p.sec){const end=(p.t||Date.now())+p.sec*1000;const h3=d.querySelector("h3");
+    const tk=setInterval(()=>{const z=$("sPoll");if(!z||!z.isConnected){clearInterval(tk);return}
+      const l=Math.max(0,Math.ceil((end-Date.now())/1000));
+      if(h3)h3.textContent=l>0?`📊 تصويت الجمهور · ⏱ ${l}`:"📊 انتهى وقت التصويت";
+      if(l<=0){clearInterval(tk);setTimeout(()=>{const y=$("sPoll");y&&y.remove()},900)}},300)}
   d.querySelectorAll(".pbtns button").forEach(b=>{b.onclick=async()=>{const k=+b.dataset.k;LS.s("voted_"+p.id,1);
     d.querySelector(".pbox").innerHTML="<h3>✔ وصل صوتك</h3>";
     try{const sid=(ST&&ST.sid)||STATE.sid;let vp=(ST&&ST.pid)||LS.g("vpid",null);if(!vp){vp=rid(12);LS.s("vpid",vp)}const rec={pv:k,pq:p.id};if(!ST)rec.vonly=1;await B.savePlayer(sid,vp,rec)}catch(e){}
