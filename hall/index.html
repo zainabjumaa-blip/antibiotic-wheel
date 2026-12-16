@@ -654,6 +654,15 @@ body>.toast{left:20px!important;right:auto!important;transform:none!important;bo
 .caseCard.lng .expl{font-size:22px}
 .csQr{align-self:flex-start}
 
+
+.caseBody{display:block}
+.caseCard.two .caseBody{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:start}
+.caseCard.two .caseOpts{grid-template-columns:1fr}
+.caseCard.two .caseQ{font-size:32px;margin-bottom:12px}
+.caseCard.two .caseOpts li{font-size:26px;padding:12px 18px}
+.caseCard.two.lng .caseQ{font-size:28px}
+.caseCard.two.lng .caseOpts li{font-size:23px;padding:10px 15px}
+@media(max-height:760px){.caseCard.two .caseQ{font-size:27px}.caseCard.two .caseOpts li{font-size:22px;padding:9px 14px}.caseCard.two .expl{font-size:20px}}
 .bigClock{position:fixed;left:24px;top:96px;width:190px;height:190px;z-index:40;display:grid;place-items:center;
  background:#fff;border-radius:50%;box-shadow:0 18px 44px rgba(16,32,52,.22)}
 .bigClock svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -3294,7 +3303,7 @@ function host(){
   else if(k===" "||k==="Enter"){if(tab==="hRes"&&$("champ")==null&&!$("allRes")){e.preventDefault();$("revealBtn").click()}}
   else if(k==="Escape"){closeVid();["champ","allRes"].forEach(id=>$(id)&&$(id).remove())}});
  const net=$("net");
- const BUILD="2026-12-16 · 18";
+ const BUILD="2026-12-16 · 19";
  function setNet(s){net.className="netBadge "+s;net.textContent=(s==="demo"?"وضع تجريبي (على هذا الجهاز فقط)":s==="ok"?"● متصل":s==="bad"?"● غير متصل بالإنترنت":"… جارٍ الاتصال")+" · نسخة "+BUILD}
  setNet("wait");
 
@@ -3317,14 +3326,15 @@ function host(){
    $("csAgain").onclick=()=>{csIdx=0;csPid=null;csOpen=false;csShown=false;csDraw()};return}
   const q=HQ[qi];const left=csOpen?Math.max(0,Math.ceil((csEnd-Date.now())/1000)):0;const _v=countVotes(csPid,q.o.length);const c=_v.c,tot=_v.tot;
   const lng=(q.q||"").length>170||q.o.join("").length>140;
-  W.innerHTML=`<div class="caseCard${lng?" lng":""}"><div class="caseBody">
-    <div class="caseHd"><span class="num">حالة ${csIdx+1} من ${CASES.length}</span><span class="chip">${esc(CATS[q.c])}</span><span class="chip">${esc(q.s)}</span></div>
-    <p class="caseQ">${rich(q.q)}</p>${repHtml(q.r)}
+  const two=!!q.r;
+  W.innerHTML=`<div class="caseCard${lng?" lng":""}${two?" two":""}"><div class="caseBody">
+    <div class="colA"><div class="caseHd"><span class="num">حالة ${csIdx+1} من ${CASES.length}</span><span class="chip">${esc(CATS[q.c])}</span><span class="chip">${esc(q.s)}</span></div>
+    <p class="caseQ">${rich(q.q)}</p>${repHtml(q.r)}</div><div class="colB">
     <ol class="caseOpts">${q.o.map((o,k)=>`<li class="${csShown&&k===q.a?"ok":""}"><b>${LET[k]}</b> ${rich(o)}</li>`).join("")}</ol>
     ${csOpen?clockHtml(left,POLLSEC):""}${csPid?`<div class="pollBox"><div class="pollHd">📊 أصوات القاعة — ${tot} صوت${csOpen?"":" · انتهى"}</div>`+
       q.o.map((o,k)=>{const pc=tot?Math.round(c[k]*100/tot):0;return `<div class="pollRow"><span class="pl">${LET[k]}</span><div class="pbar"><i style="width:${pc}%"></i></div><span class="pct">${pc}%</span></div>`}).join("")+`</div>`:""}
     ${csShown?`<div class="expl">${rich(q.x)}<small>المصدر: ${rich(q.src||"")}</small></div>`:""}
-    </div><div class="caseBtns">
+    </div></div><div class="caseBtns">
       <button class="btn gold" id="csPoll">${!csPid?"📊 افتح التصويت":csOpen?"⏹ إنهاء التصويت":"📊 التصويت انتهى"}</button>
       <button class="btn ghost" id="csShow" ${csShown?"disabled":""}>إظهار الجواب والتحليل</button>
       <button class="btn ghost" id="csNext">الحالة التالية ↩</button>
@@ -3379,9 +3389,7 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
     else if(!closed){closed=true;clearInterval(pTick);try{await B.sendRemote(code6(STATE.sid,"poll"),{cmd:"poll",arg:JSON.stringify({vid:pid,open:false,t:Date.now()}),n:Date.now(),t:Date.now()})}catch(e){}pb.textContent="📊 انتهى التصويت";pb.disabled=true;draw();}};
    const bk=d.querySelector("#hBack");const ob=bk.onclick;bk.addEventListener("click",()=>{clearInterval(pTick);window.__pollDraw=null;if(pid&&!closed){try{B.sendRemote(code6(STATE.sid,"poll"),{cmd:"poll",arg:JSON.stringify({vid:pid,open:false,t:Date.now()}),n:Date.now(),t:Date.now()})}catch(e){}}});
   })();const ring=Ring(d.querySelector("#hRing"),140,14,54);let left=QTIME,shown=false,sel=null,tries=0;ring.set(left,QTIME);
-  const bcw=document.createElement("div");bcw.innerHTML=clockHtml(Math.ceil(QTIME),QTIME);d.appendChild(bcw.firstChild);
   const t0=Date.now();const iv=setInterval(()=>{const l=QTIME-(Date.now()-t0)/1000;if(Math.ceil(l)!==Math.ceil(left)&&l<=10&&l>0)SND.beep();left=l;ring.set(l,QTIME);
-   {const cur=d.querySelector(".bigClock");if(cur){const w=document.createElement("div");w.innerHTML=clockHtml(Math.max(0,Math.ceil(l)),QTIME);cur.parentNode.replaceChild(w.firstChild,cur)}}
    if(l<=0){clearInterval(iv);timeUp()}},200);
   function timeUp(){if(shown)return;const x=document.createElement("div");x.className="gift xo";x.innerHTML=`<div class="g">✘</div><div class="t">انتهى الوقت</div>`;S.appendChild(x);SND.bad();setTimeout(()=>x.remove(),1800);reveal(-1);$("hAtt").textContent="⏰ انتهى الوقت · إجابة خاطئة";$("hAtt").classList.add("warn")}
   const opts=[...d.querySelectorAll(".opt")];
@@ -3633,6 +3641,11 @@ function student(){
  function watchPoll(sid){window.__pollSid=sid;if(!sid||sid===pollSid)return;pollSid=sid;if(pollUnsub){try{pollUnsub()}catch(e){}}
   try{pollUnsub=B.watchRemote(code6(sid,"poll"),d=>{let o=null;try{o=d&&d.cmd==="poll"&&d.arg?JSON.parse(d.arg):null}catch(e){}POLLDOC=o;window.__poll=o;pollUI()})}catch(e){window.__pollWatchErr=String(e)}}
  B.init().then(()=>B.watchState(s=>{if(s===undefined)return;STATE=s;window.__st=s;watchPoll(s.sid);route();pollUI()})).catch(e=>{console.error(e);$("sLoad").innerHTML=`<div class="sTitle" style="margin-top:30vh">تعذّر الاتصال بالإنترنت</div><div class="sSub">تأكد من الإنترنت ثم <a href="" style="color:#ffd257">أعد تحميل الصفحة</a></div>`});
+ function pollRefresh(){const sid=pollSid||(window.__st&&window.__st.sid);if(!sid)return;pollSid=null;watchPoll(sid);pollUI()}
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pollRefresh()});
+ addEventListener("pageshow",pollRefresh);addEventListener("focus",pollRefresh);
+ addEventListener("online",pollRefresh);
+ setInterval(()=>{if(document.visibilityState==="visible")pollRefresh()},20000);
  addEventListener("online",()=>{if(ST&&ST.synced!==ST.ans.length)sync()});
 }
 
