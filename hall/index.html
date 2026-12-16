@@ -663,6 +663,16 @@ body>.toast{left:20px!important;right:auto!important;transform:none!important;bo
 .caseCard.two.lng .caseQ{font-size:28px}
 .caseCard.two.lng .caseOpts li{font-size:23px;padding:10px 15px}
 @media(max-height:760px){.caseCard.two .caseQ{font-size:27px}.caseCard.two .caseOpts li{font-size:22px;padding:9px 14px}.caseCard.two .expl{font-size:20px}}
+
+#csExpl{position:fixed;inset:0 0 92px 0;z-index:45;background:rgba(246,248,251,.985);display:flex;align-items:center;justify-content:center;padding:34px 40px;overflow:auto;animation:csIn .28s ease}
+@keyframes csIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.csExplCard{max-width:1480px;width:100%;background:#fff;border:2px solid #e3e8ef;border-radius:26px;padding:34px 42px;box-shadow:0 26px 70px rgba(16,32,52,.16);text-align:start}
+.csAns{font-size:40px;font-weight:900;color:#0d3d24;background:#eefaf2;border:2px solid #1f8a4c;border-radius:18px;padding:16px 26px;margin-bottom:24px;line-height:1.45}
+.csAns b{color:#c9a227;margin-inline-end:10px}
+.csWhy{font-size:31px;line-height:1.75;color:#16202c}
+.csSrc{font-size:20px;color:#5b6f86;margin-top:18px}
+#csExpl .btn{font-size:22px;margin-top:22px}
+@media(max-height:760px){.csAns{font-size:32px;padding:12px 20px;margin-bottom:16px}.csWhy{font-size:25px}.csExplCard{padding:24px 30px}}
 .bigClock{position:fixed;left:24px;top:96px;width:190px;height:190px;z-index:40;display:grid;place-items:center;
  background:#fff;border-radius:50%;box-shadow:0 18px 44px rgba(16,32,52,.22)}
 .bigClock svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -3303,7 +3313,7 @@ function host(){
   else if(k===" "||k==="Enter"){if(tab==="hRes"&&$("champ")==null&&!$("allRes")){e.preventDefault();$("revealBtn").click()}}
   else if(k==="Escape"){closeVid();["champ","allRes"].forEach(id=>$(id)&&$(id).remove())}});
  const net=$("net");
- const BUILD="2026-12-16 · 20";
+ const BUILD="2026-12-16 · 21";
  function setNet(s){net.className="netBadge "+s;net.textContent=(s==="demo"?"وضع تجريبي (على هذا الجهاز فقط)":s==="ok"?"● متصل":s==="bad"?"● غير متصل بالإنترنت":"… جارٍ الاتصال")+" · نسخة "+BUILD}
  setNet("wait");
 
@@ -3327,19 +3337,26 @@ function host(){
   const q=HQ[qi];const left=csOpen?Math.max(0,Math.ceil((csEnd-Date.now())/1000)):0;const _v=countVotes(csPid,q.o.length);const c=_v.c,tot=_v.tot;
   const lng=(q.q||"").length>170||q.o.join("").length>140;
   const two=!!q.r;
+  {const o=document.getElementById("csExpl");if(o&&!csShown)o.remove()}
   W.innerHTML=`<div class="caseCard${lng?" lng":""}${two?" two":""}"><div class="caseBody">
     <div class="colA"><div class="caseHd"><span class="num">حالة ${csIdx+1} من ${CASES.length}</span><span class="chip">${esc(CATS[q.c])}</span><span class="chip">${esc(q.s)}</span></div>
     <p class="caseQ">${rich(q.q)}</p>${repHtml(q.r)}</div><div class="colB">
     <ol class="caseOpts">${q.o.map((o,k)=>`<li class="${csShown&&k===q.a?"ok":""}"><b>${LET[k]}</b> ${rich(o)}</li>`).join("")}</ol>
     ${csOpen?clockHtml(left,POLLSEC):""}${csPid?`<div class="pollBox"><div class="pollHd">📊 أصوات القاعة — ${tot} صوت${csOpen?"":" · انتهى"}</div>`+
       q.o.map((o,k)=>{const pc=tot?Math.round(c[k]*100/tot):0;return `<div class="pollRow"><span class="pl">${LET[k]}</span><div class="pbar"><i style="width:${pc}%"></i></div><span class="pct">${pc}%</span></div>`}).join("")+`</div>`:""}
-    ${csShown?`<div class="expl">${rich(q.x)}<small>المصدر: ${rich(q.src||"")}</small></div>`:""}
+    
     </div></div><div class="caseBtns">
       <button class="btn gold" id="csPoll">${!csPid?"📊 افتح التصويت":csOpen?"⏹ إنهاء التصويت":"📊 التصويت انتهى"}</button>
       <button class="btn ghost" id="csShow" ${csShown?"disabled":""}>إظهار الجواب والتحليل</button>
       <button class="btn ghost" id="csNext">الحالة التالية ↩</button>
     </div></div>`;
   $("csPoll").disabled=!!(csPid&&!csOpen);
+    if(csShown&&!document.getElementById("csExpl")){const e=document.createElement("div");e.id="csExpl";
+    e.innerHTML=`<div class="csExplCard"><div class="csAns">✔ الجواب: <b>${LET[q.a]}</b> ${rich(q.o[q.a])}</div>
+      <div class="csWhy">${rich(q.x)}</div><div class="csSrc">المصدر: ${rich(q.src||"")}</div>
+      <button class="btn ghost" id="csExplX">✕ إغلاق التحليل</button></div>`;
+    document.getElementById("hCase").appendChild(e);
+    e.querySelector("#csExplX").onclick=()=>e.remove()}
   $("csPoll").onclick=async()=>{if(!csPid){csPid="c"+Date.now();csOpen=true;csEnd=Date.now()+POLLSEC*1000;
       try{await B.sendRemote(code6(STATE.sid,"poll"),{cmd:"poll",arg:JSON.stringify({vid:csPid,open:true,n:q.o.length,q:q.q,o:q.o,sec:POLLSEC,t:Date.now()}),n:Date.now(),t:Date.now()})}catch(e){console.error("POLL",e);toast("تعذّر فتح التصويت: "+(e&&e.message||e),6000);window.__pollErr=String(e&&e.message||e)}
       clearInterval(csTick);let lastS=-1;csTick=setInterval(()=>{if(!csOpen){clearInterval(csTick);return}
@@ -3504,7 +3521,8 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
   else if(c==="vidpp"){const v=$("vid")&&$("vid").querySelector("video");if(v)v.paused?v.play():v.pause()}
   else if(c==="mute"){$("muteBtn").click()}
   else if(c==="close"){closeVid();["champ","allRes","spot"].forEach(id=>$(id)&&$(id).remove())}}
- function rcPub(force){if(!RC||B.mode==="none")return;const st=hostStatus();st.ack=rcAck;const j=JSON.stringify(st);if(!force&&j===rcLastSt)return;rcLastSt=j;B.sendRemote(RC,{st,t:Date.now()}).catch(()=>{})}
+ let rcLastT=0;
+ function rcPub(force){if(!RC||B.mode==="none")return;const st=hostStatus();st.ack=rcAck;const j=JSON.stringify(st);const now=Date.now();if(!force&&j===rcLastSt&&now-rcLastT<2000)return;rcLastSt=j;rcLastT=now;B.sendRemote(RC,{st,t:Date.now()}).catch(()=>{})}
  function rcListen(){if(rcUnsub){try{rcUnsub()}catch(e){}}rcLastN=null;rcUnsub=B.watchRemote(RC,d=>{if(!d)return;const n=d.n||0;
    if(rcLastN===null){rcLastN=n;rcAck=n;rcPub(true);return}
    if(n>rcLastN){rcLastN=n;rcExec(d.cmd,d.arg);rcAck=n;rcPub(true);setTimeout(()=>rcPub(true),120)}})}
