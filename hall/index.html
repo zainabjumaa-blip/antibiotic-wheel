@@ -3273,7 +3273,7 @@ function host(){
   else if(k===" "||k==="Enter"){if(tab==="hRes"&&$("champ")==null&&!$("allRes")){e.preventDefault();$("revealBtn").click()}}
   else if(k==="Escape"){closeVid();["champ","allRes"].forEach(id=>$(id)&&$(id).remove())}});
  const net=$("net");
- const BUILD="2026-12-16 · 5";
+ const BUILD="2026-12-16 · 6";
  function setNet(s){net.className="netBadge "+s;net.textContent=(s==="demo"?"وضع تجريبي (على هذا الجهاز فقط)":s==="ok"?"● متصل":s==="bad"?"● غير متصل بالإنترنت":"… جارٍ الاتصال")+" · نسخة "+BUILD}
  setNet("wait");
 
@@ -3304,7 +3304,7 @@ function host(){
     </div></div>`;
   $("csPoll").disabled=!!(csPid&&!csOpen);
   $("csPoll").onclick=async()=>{if(!csPid){csPid="c"+Date.now();csOpen=true;csEnd=Date.now()+POLLSEC*1000;
-      try{await B.setState({poll:{id:csPid,open:true,n:q.o.length,q:q.q,o:q.o,sec:POLLSEC,t:Date.now()}})}catch(e){}
+      try{await B.setState({poll:{id:csPid,open:true,n:q.o.length,q:q.q,o:q.o,sec:POLLSEC,t:Date.now()}})}catch(e){console.error("POLL",e);toast("تعذّر فتح التصويت: "+(e&&e.message||e),6000);window.__pollErr=String(e&&e.message||e)}
       clearInterval(csTick);let lastS=-1;csTick=setInterval(()=>{if(!csOpen){clearInterval(csTick);return}
         const lf=Math.max(0,Math.ceil((csEnd-Date.now())/1000));
         if(lf!==lastS){lastS=lf;if(lf<=10&&lf>0)SND.clock()}
@@ -3345,7 +3345,7 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
     box.classList.remove("hide");
     const lf=closed?0:Math.max(0,Math.ceil((pEnd-Date.now())/1000));box.innerHTML=`<div class="pollHd">📊 تصويت الجمهور — ${tot} صوت${closed?" · انتهى":` · ⏱ ${lf} ثانية`}</div>`+q.o.map((o,k)=>{const pc=tot?Math.round(c[k]*100/tot):0;return `<div class="pollRow"><span class="pl">${LET[k]}</span><div class="pbar"><i style="width:${pc}%"></i></div><span class="pct">${pc}%</span></div>`}).join("")}
    window.__pollDraw=draw;
-   pb.onclick=async()=>{if(!pid){pid="v"+Date.now();closed=false;pEnd=Date.now()+PSEC*1000;try{await B.setState({poll:{id:pid,open:true,n:q.o.length,q:q.q,o:q.o,sec:PSEC,t:Date.now()}})}catch(e){}pb.textContent="⏹ إنهاء التصويت";draw();clearInterval(pTick);let lastP=-1;pTick=setInterval(()=>{if(closed){clearInterval(pTick);return}
+   pb.onclick=async()=>{if(!pid){pid="v"+Date.now();closed=false;pEnd=Date.now()+PSEC*1000;try{await B.setState({poll:{id:pid,open:true,n:q.o.length,q:q.q,o:q.o,sec:PSEC,t:Date.now()}})}catch(e){console.error("POLL",e);toast("تعذّر فتح التصويت: "+(e&&e.message||e),6000);window.__pollErr=String(e&&e.message||e)}pb.textContent="⏹ إنهاء التصويت";draw();clearInterval(pTick);let lastP=-1;pTick=setInterval(()=>{if(closed){clearInterval(pTick);return}
    const lf2=Math.max(0,Math.ceil((pEnd-Date.now())/1000));
    if(lf2!==lastP){lastP=lf2;if(lf2<=10&&lf2>0)SND.clock()}
    if(Date.now()>=pEnd){closed=true;clearInterval(pTick);try{B.setState({poll:{id:pid,open:false,t:Date.now()}})}catch(e){}pb.textContent="📊 انتهى التصويت";pb.disabled=true;SND.timeup()}draw()},250)}
@@ -3596,7 +3596,7 @@ function student(){
   if(!ST.celebrated){ST.celebrated=true;save();FX.burst(120)}if(ST.synced!==ST.ans.length||ST.forced)sync()}
 
  go("sLoad");
- B.init().then(()=>B.watchState(s=>{if(s===undefined)return;STATE=s;route();pollUI()})).catch(e=>{console.error(e);$("sLoad").innerHTML=`<div class="sTitle" style="margin-top:30vh">تعذّر الاتصال بالإنترنت</div><div class="sSub">تأكد من الإنترنت ثم <a href="" style="color:#ffd257">أعد تحميل الصفحة</a></div>`});
+ B.init().then(()=>B.watchState(s=>{if(s===undefined)return;STATE=s;window.__st=s;route();pollUI()})).catch(e=>{console.error(e);$("sLoad").innerHTML=`<div class="sTitle" style="margin-top:30vh">تعذّر الاتصال بالإنترنت</div><div class="sSub">تأكد من الإنترنت ثم <a href="" style="color:#ffd257">أعد تحميل الصفحة</a></div>`});
  addEventListener("online",()=>{if(ST&&ST.synced!==ST.ans.length)sync()});
 }
 
