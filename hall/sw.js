@@ -1,6 +1,6 @@
-// v7 — the page itself is always fetched fresh from the server (no browser cache);
+// v8 — the page itself is always fetched fresh from the server (no browser cache);
 // the saved copy is used only when there is no internet.
-const C="hall-v7";
+const C="hall-v8";
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
