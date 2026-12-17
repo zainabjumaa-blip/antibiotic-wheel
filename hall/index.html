@@ -664,9 +664,9 @@ body>.toast{left:20px!important;right:auto!important;transform:none!important;bo
 .caseCard.two.lng .caseOpts li{font-size:23px;padding:10px 15px}
 @media(max-height:760px){.caseCard.two .caseQ{font-size:27px}.caseCard.two .caseOpts li{font-size:22px;padding:9px 14px}.caseCard.two .expl{font-size:20px}}
 
-#csExpl{position:fixed;inset:0 0 92px 0;z-index:120;background:rgba(246,248,251,.985);display:flex;align-items:center;justify-content:center;padding:34px 40px;overflow:auto;animation:csIn .28s ease}
+#csExpl{position:fixed;inset:0 0 92px 0;z-index:120;background:rgba(246,248,251,.985);display:flex;align-items:stretch;justify-content:center;padding:10px 14px;overflow:hidden;animation:csIn .28s ease}
 @keyframes csIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.csExplCard{max-width:1860px;width:100%;min-height:calc(100% - 10px);background:#fff;border:3px solid #e3e8ef;border-radius:28px;padding:44px 56px;box-shadow:0 26px 70px rgba(16,32,52,.16);text-align:start;display:flex;flex-direction:column;justify-content:center}
+.csExplCard{max-width:100%;width:100%;min-height:100%;background:#fff;border:3px solid #e3e8ef;border-radius:28px;padding:26px 34px;box-shadow:0 26px 70px rgba(16,32,52,.16);text-align:start;display:flex;flex-direction:column;justify-content:center}
 .csAns{font-size:58px;font-weight:900;color:#0d3d24;background:#eefaf2;border:3px solid #1f8a4c;border-radius:20px;padding:22px 32px;margin-bottom:32px;line-height:1.4}
 .csAns b{color:#c9a227;margin-inline-end:14px}
 .csWhy{font-size:44px;line-height:1.65;color:#16202c;font-weight:600}
@@ -3176,10 +3176,9 @@ function clockHtml(left,total){const r=86,C=2*Math.PI*r,f=Math.max(0,Math.min(1,
  const hot=left<=10;return `<div class="bigClock${hot?" hot":""}"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="${r}"/>
  <circle class="fg" cx="100" cy="100" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${(1-f)*C}"/></svg><b>${left}</b><small>ثانية</small></div>`}
 function fitExpl(e){const card=e.querySelector(".csExplCard"),why=e.querySelector(".csWhy"),ans=e.querySelector(".csAns"),src=e.querySelector(".csSrc");
- const avail=e.clientHeight-28;let f=54;
- for(;f>16;f-=2){why.style.fontSize=f+"px";ans.style.fontSize=Math.round(f*1.26)+"px";src.style.fontSize=Math.max(16,Math.round(f*.5))+"px";
-  if(card.scrollHeight<=avail)break}
- card.style.minHeight="0"}
+ const avail=e.clientHeight-16;let f=92;
+ for(;f>26;f-=3){why.style.fontSize=f+"px";ans.style.fontSize=Math.round(f*1.2)+"px";src.style.fontSize=Math.max(18,Math.round(f*.4))+"px";
+  if(card.scrollHeight<=avail)break}}
 function code6(sd,salt){let h=2166136261>>>0;const t=String(sd)+"|"+salt;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return String(100000+(h%900000))}
 const SND={
  tick(){tone(1400,.04,"square",.06)},
@@ -3187,10 +3186,8 @@ const SND={
  ok(){[660,880,1320].forEach((f,i)=>tone(f,.25,"triangle",.22,i*.09))},
  bad(){tone(220,.35,"sawtooth",.12);tone(180,.4,"sawtooth",.1,.12)},
  reveal(){[523,659,784].forEach((f,i)=>tone(f,.3,"triangle",.2,i*.07))},
- drum(n){n=n||14;const T=Math.max(.8,n*.066);
-  let t=0,gap=.15;while(t<T-.04){tone(72,.11,"sine",.45,t);tone(140,.05,"triangle",.16,t);t+=gap;gap=Math.max(.042,gap*.88)}
-  const st=Math.max(6,Math.round(T/.07));for(let i=0;i<st;i++){const p=i/st;tone(200*Math.pow(2,p*2.3),.1,"sawtooth",.035+p*.095,i*.07)}
-  tone(1047,.55,"triangle",.22,T);tone(1319,.55,"triangle",.15,T);tone(1568,.5,"sine",.09,T+.02)},
+ drum(n){n=n||14;const g=.1;for(let k=0;k<n;k++){const t=k*g,hi=k%2===0;
+  tone(hi?1150:760,.085,"square",hi?.3:.22,t);tone(hi?430:300,.06,"triangle",.12,t)}},
  fanfare(){const s=[[523,0],[659,.15],[784,.3],[1047,.45],[784,.75],[1047,.9]];s.forEach(([f,w])=>{tone(f,.5,"triangle",.25,w);tone(f/2,.5,"sine",.15,w)});setTimeout(()=>{[1047,1319,1568].forEach((f,i)=>tone(f,1.2,"triangle",.18,i*.02))},1100)},
  gift(){[784,988,1175,1568].forEach((f,i)=>tone(f,.3,"square",.12,i*.08))},
  clock(){tone(1150,.09,"square",.3);tone(760,.07,"square",.2,.05)},
@@ -3289,8 +3286,8 @@ const B=(()=>{
 
 /* ===== ROSTER (official names, decrypted only on the host laptop) ===== */
 let ROSTER=null;try{ROSTER=JSON.parse(localStorage.getItem("roster2")||"null")}catch(e){}
-function normAr(t){return String(t).replace(/[ً-ْـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s*\/.*$/,"").replace(/\bعبد\s+/g,"عبد").replace(/\bابو\s+/g,"ابو").replace(/[^ء-ي\s]/g," ").replace(/\s+/g," ").trim()}
-function lev1(a,b){if(a===b)return true;if(Math.abs(a.length-b.length)>1||Math.min(a.length,b.length)<4)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)}
+function normAr(t){return String(t).replace(/[ً-ْـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s*\/.*$/,"").replace(/عبد\s+/g,"عبد").replace(/ابو\s+/g,"ابو").replace(/عبيد\s+/g,"عبيد").replace(/ام\s+ال/g,"امال").replace(/نور\s+ال/g,"نورال").replace(/سيف\s+ال/g,"سيفال").replace(/ضياء\s+ال/g,"ضياءال").replace(/[^ء-ي\s]/g," ").replace(/\s+/g," ").trim()}
+function lev1(a,b){if(a===b)return true;if(Math.abs(a.length-b.length)>1||Math.min(a.length,b.length)<3)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)}
 let RT=null;function rosterTok(){if(!RT&&ROSTER)RT=ROSTER.map(n=>normAr(n).split(" "));return RT}
 function matchName(name){const T=rosterTok();if(!T)return -1;const t=normAr(name).split(" ").filter(Boolean);if(t.length<2)return -1;let best=-1,bs=0,tie=false;
  T.forEach((r,i)=>{let k=0;while(k<t.length&&k<r.length&&lev1(t[k],r[k]))k++;const need=Math.min(t.length,3);if(k>=need){const sc=k*10-(r.length-k);if(sc>bs){bs=sc;best=i;tie=false}else if(sc===bs)tie=true}});return tie?-2:best}
@@ -3301,6 +3298,7 @@ async function unlockRoster(code){const E=ROSTER_ENC;const b=s=>Uint8Array.from(
  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b(E.iv)},key,b(E.ct));ROSTER=JSON.parse(new TextDecoder().decode(pt));RT=null;localStorage.setItem("roster2",JSON.stringify(ROSTER));return ROSTER.length}
 
 const BASE={1:100,2:150,3:200};
+function elig(P){return (typeof ROSTER!=="undefined"&&ROSTER&&ROSTER.length)?P.filter(p=>p.mi>=0):P}
 function rank(players){return players.slice().sort((a,b)=>(b.ok||0)-(a.ok||0)||(b.pts||0)-(a.pts||0)||(a.ms||9e9)-(b.ms||9e9)||(a.t2||9e15)-(b.t2||9e15)||String(a.id).localeCompare(String(b.id)))}
 
 /* ================================================================ HOST */
@@ -3326,7 +3324,7 @@ function host(){
   else if(k===" "||k==="Enter"){if(tab==="hRes"&&$("champ")==null&&!$("allRes")){e.preventDefault();$("revealBtn").click()}}
   else if(k==="Escape"){closeVid();["champ","allRes"].forEach(id=>$(id)&&$(id).remove())}});
  const net=$("net");
- const BUILD="2026-12-17 · 24";
+ const BUILD="2026-12-17 · 25";
  function setNet(s){net.className="netBadge "+s;net.textContent=(s==="demo"?"وضع تجريبي (على هذا الجهاز فقط)":s==="ok"?"● متصل":s==="bad"?"● غير متصل بالإنترنت":"… جارٍ الاتصال")+" · نسخة "+BUILD}
  setNet("wait");
 
@@ -3475,7 +3473,7 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
  let known=null,doneKnown=null,tq=[],tBusy=false;
  function ticker(msg){tq.push(msg);if(tBusy)return;tBusy=true;(function nx(){const m=tq.shift();if(!m){tBusy=false;$("ticker").innerHTML="";return}const d=document.createElement("div");d.textContent=m;$("ticker").innerHTML="";$("ticker").appendChild(d);setTimeout(nx,tq.length>3?900:2200)})()}
  function diffs(P){const ids=new Set(P.map(p=>p.id));if(known){const nw=P.filter(p=>!known.has(p.id));if(nw.length&&tab==="hPhone"&&STATE&&STATE.phase==="lobby")SND.tick()}known=ids;
-  const dn=P.filter(p=>p.done);if(doneKnown){dn.filter(p=>!doneKnown.has(p.id)).sort((a,b)=>(a.t2||0)-(b.t2||0)).forEach(p=>{const first=doneKnown.size===0&&!tq.length&&!tBusy;if(doneKnown.size+tq.length>25)return;ticker((first?"🥇 أول من أنهى: ":"🏁 أنهى: ")+(p.disp||p.name)+" ("+p.sec+")");if(first)SND.ok()})}doneKnown=new Set(dn.map(p=>p.id))}
+  const dn=P.filter(p=>p.done);if(doneKnown){const nw=dn.filter(p=>!doneKnown.has(p.id));if(nw.length){if(doneKnown.size===0){ticker("🥇 أول من أنهى المسابقة!");SND.ok()}else ticker(`🏁 أنهى ${dn.length} من ${P.length}`)}}doneKnown=new Set(dn.map(p=>p.id))}
  let _rpT=0,_rpP=null;
  function renderPlayers(){if(_rpP)return;const w=Math.max(0,30000-(Date.now()-_rpT));_rpP=setTimeout(()=>{_rpP=null;_rpT=Date.now();try{renderPlayersNow()}catch(e){console.error(e)}},w)}
  function renderPlayersNow(){const P=PLAYERS;diffs(P);if($("attOv"))setTimeout(attDraw,0);const A=P.filter(p=>p.sec==="A"),Bb=P.filter(p=>p.sec==="B");
@@ -3485,7 +3483,7 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
   const avg=a=>a.length?a.reduce((s,p)=>s+(p.ok||0),0)/a.length:0;const ans=a=>a.reduce((s,p)=>s+(p.n||0),0);
   const aA=avg(A),aB=avg(Bb);$("raceA").style.width=aA*10+"%";$("raceB").style.width=aB*10+"%";
   $("raceAv").textContent=`متوسط الإجابات الصحيحة: ${aA.toFixed(1)} من 10 · ${A.length} طالبًا · ${ans(A)} إجابة`;$("raceBv").textContent=`متوسط الإجابات الصحيحة: ${aB.toFixed(1)} من 10 · ${Bb.length} طالبًا · ${ans(Bb)} إجابة`;
-  const lt=$("liveTop");lt.innerHTML="";rank(P).slice(0,10).forEach((p,i)=>{const d=document.createElement("div");d.innerHTML=`<b>${i+1}</b><span></span><em>${p.pts||0}</em>`;d.querySelector("span").textContent=(p.disp||p.name)+" ("+p.sec+")";lt.appendChild(d)});
+  const lt=$("liveTop");lt.innerHTML="";rank(elig(P)).slice(0,10).forEach((p,i)=>{const d=document.createElement("div");d.innerHTML=`<b>${i+1}</b><span></span><em>${p.pts||0}</em>`;d.querySelector("span").textContent=(p.disp||p.name)+" ("+p.sec+")";lt.appendChild(d)});
   if(tab==="hRes"&&!$("allRes"))buildRes(true)}
 
  function onState(s){if(s===undefined){setNet("bad");return}
@@ -3549,14 +3547,14 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
 
  /* --- results --- */
  let rev=LS.g("res_rev",0),resSid=null;
- function topR(){const fz=LS.g("res_frozen",null);if(fz&&STATE&&fz.sid===STATE.sid)return fz.R;return rank(PLAYERS).slice(0,10)}
+ function topR(){const fz=LS.g("res_frozen",null);if(fz&&STATE&&fz.sid===STATE.sid)return fz.R;return rank(elig(PLAYERS)).slice(0,10)}
  function buildRes(keep,fresh){const R=topR();if(STATE&&resSid!==STATE.sid){resSid=STATE.sid;if(LS.g("res_sid","")!==resSid){rev=0;LS.s("res_rev",0);LS.s("res_sid",resSid)}}
   const n=R.length;const el=$("top10");el.innerHTML="";
   for(let i=0;i<10;i++){const p=R[i];const d=document.createElement("div");d.className="slot"+(i<3?" g"+(i+1):"");const shownNow=p&&(10-i)<=rev+(10-n);
    if(shownNow){d.classList.add("show");if(i!==fresh)d.style.animation="none";d.innerHTML=`<div class="rk">${i===0?"🏆":i+1}</div><div class="nm"></div><span class="sec ${p.sec}">${p.sec}</span><div class="sc">${p.pts||0}<small>${p.ok||0}/10 صحيحة</small></div>`;d.querySelector(".nm").textContent=(p.disp||p.name)}
    else d.innerHTML=`<div class="rk">${i+1}</div><div class="nm" style="opacity:.35">؟</div>`;el.appendChild(d)}
   const left=Math.min(n,10)-rev;$("revealBtn").disabled=left<=0&&n>0;$("revealBtn").textContent=n===0?"لا توجد نتائج بعد":left>0?`🥁 اكشف المركز ${left}`:"✔ تم كشف الجميع"}
- $("revealBtn").onclick=()=>{ac();if(rev===0&&STATE)LS.s("res_frozen",{sid:STATE.sid,R:rank(PLAYERS).slice(0,10)});const R=topR();const n=R.length;const next=n-rev;if(next<1)return;
+ $("revealBtn").onclick=()=>{ac();if(rev===0&&STATE)LS.s("res_frozen",{sid:STATE.sid,R:rank(elig(PLAYERS)).slice(0,10)});const R=topR();const n=R.length;const next=n-rev;if(next<1)return;
   const go=()=>{rev++;LS.s("res_rev",rev);buildRes(false,next-1);const sl=$("top10").children[next-1];SND.reveal();if(next<=3)FX.burst(next===1?60:120);if(next===1)setTimeout(()=>champion(R[0]),700);else spot(R[next-1],next)};
   if(next<=3){SND.drum(next===1?30:18);$("revealBtn").disabled=true;setTimeout(go,next===1?2000:1200)}else go()};
  function spot(p,k){const o=document.getElementById("spot");if(o)o.remove();const ORD=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"];
