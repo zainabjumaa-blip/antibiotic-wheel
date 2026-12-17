@@ -3315,7 +3315,7 @@ function host(){
   else if(k===" "||k==="Enter"){if(tab==="hRes"&&$("champ")==null&&!$("allRes")){e.preventDefault();$("revealBtn").click()}}
   else if(k==="Escape"){closeVid();["champ","allRes"].forEach(id=>$(id)&&$(id).remove())}});
  const net=$("net");
- const BUILD="2026-12-17 · 22";
+ const BUILD="2026-12-17 · 23";
  function setNet(s){net.className="netBadge "+s;net.textContent=(s==="demo"?"وضع تجريبي (على هذا الجهاز فقط)":s==="ok"?"● متصل":s==="bad"?"● غير متصل بالإنترنت":"… جارٍ الاتصال")+" · نسخة "+BUILD}
  setNet("wait");
 
@@ -3466,7 +3466,7 @@ function hallQ(i){const q=HQ[i];const d=document.createElement("div");d.classNam
  function diffs(P){const ids=new Set(P.map(p=>p.id));if(known){const nw=P.filter(p=>!known.has(p.id));if(nw.length&&tab==="hPhone"&&STATE&&STATE.phase==="lobby")SND.tick()}known=ids;
   const dn=P.filter(p=>p.done);if(doneKnown){dn.filter(p=>!doneKnown.has(p.id)).sort((a,b)=>(a.t2||0)-(b.t2||0)).forEach(p=>{const first=doneKnown.size===0&&!tq.length&&!tBusy;if(doneKnown.size+tq.length>25)return;ticker((first?"🥇 أول من أنهى: ":"🏁 أنهى: ")+(p.disp||p.name)+" ("+p.sec+")");if(first)SND.ok()})}doneKnown=new Set(dn.map(p=>p.id))}
  let _rpT=0,_rpP=null;
- function renderPlayers(){if(_rpP)return;const w=Math.max(0,10000-(Date.now()-_rpT));_rpP=setTimeout(()=>{_rpP=null;_rpT=Date.now();try{renderPlayersNow()}catch(e){console.error(e)}},w)}
+ function renderPlayers(){if(_rpP)return;const w=Math.max(0,30000-(Date.now()-_rpT));_rpP=setTimeout(()=>{_rpP=null;_rpT=Date.now();try{renderPlayersNow()}catch(e){console.error(e)}},w)}
  function renderPlayersNow(){const P=PLAYERS;diffs(P);if($("attOv"))setTimeout(attDraw,0);const A=P.filter(p=>p.sec==="A"),Bb=P.filter(p=>p.sec==="B");
   $("cntA").textContent=A.length;$("cntB").textContent=Bb.length;$("cntT").textContent=P.length;if(ROSTER){const ok=P.filter(p=>p.mi>=0).length;$("cntTl").textContent=`من ${ROSTER.length} · مطابق ${ok}`}else $("cntTl").textContent="المجموع";
   {const nm=$("names");if(nm&&nm.children.length)nm.innerHTML=""}
